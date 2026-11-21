@@ -308,7 +308,7 @@ LANDING_PAGE = """<!doctype html>
 
       </div>
     </div>
-    <p class="note">Use fictional or public files only.</p>
+    <p class="note"><strong>Privacy &amp; limits:</strong>This app is public to anyone with the link. Do not upload real names, email addresses, phone numbers, IDs, passwords, or any other personal information. Your file and questions are being sent to GPT-5.4 through BearcatGPT. Answers can be wrong or incomplete so please check them against your file.</p>
   </body>
 </html>"""
 
