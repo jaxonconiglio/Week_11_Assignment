@@ -296,19 +296,19 @@ LANDING_PAGE = """<!doctype html>
 
       <div class="support-grid">
 
-      <a class="support-card" href="/start">
+      <a class="support-card" href="/topics/computer-problems">
       <span class="support-icon">💻</span>
       <h3>Computer Problems</h3>
       <p>Slow computers, software errors, and system issues.</p>
       </a>
 
-      <a class="support-card" href="/start">
+      <a class="support-card" href="/topics/account-support">
       <span class="support-icon">📧</span>
       <h3>Account Support</h3>
       <p>Login problems, passwords, and account access.</p>
       </a>
 
-      <a class="support-card" href="/start">
+      <a class="support-card" href="/topics/printer-support">
       <span class="support-icon">🖨️</span>
       <h3>Printer Support</h3>
       <p>Printer connections, errors, and printing problems.</p>
@@ -453,7 +453,7 @@ TOPIC_PAGE = """<!doctype html>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ title }} | Helpdesk AI</title>
-    <style>""" + STYLE + """<style>
+    <style>""" + STYLE + """</style>
   </head>
   <body>
   <nav class="nav">
