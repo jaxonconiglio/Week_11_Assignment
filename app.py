@@ -80,6 +80,12 @@ def start():
 def about():
     return render_template_string(ABOUT_PAGE)
 
+@app.route("/topics/<slug>")
+def support_topic(slug):
+    topic =SUPORT_TOPICS.get(slug)
+    if topic is None:
+        return "Topic not found", 404
+    return render_template_string(TOPIC_PAGE, **topic)
 
 @app.route("/health")
 def health():
@@ -411,6 +417,66 @@ ABOUT_PAGE = """<!doctype html>
     </div>
   </body>
 </html>"""
+
+SUPPORT_TOPICS = {
+    "computer-problems": {
+      "title": "Computer Problems",
+      "description": "Starter information for slow computers, software errors, and system issues.",
+      "examples": ["Describe what the computer is doing",
+                   "Include the exact error message, if there is one.",
+                   "Ask about steps listed in your support file.",
+                   ],
+    },
+    "account-support": {
+        "title": "Account Suport",
+        "description": "Starter information for login problems and account access",
+        "examples": ["Describe what happens when you try to sign in.",
+                     "Include any non-private error message.",
+                     "Never upload or share your password.",
+                     ],
+    },
+
+    "printer-support": {
+        "title": "Printer Support",
+        "description": "Starter information for printer connections, errors, and printing problems",
+        "examples": [
+            "Include the printer model if it is listed in the support file.",
+            "Describe any error messages or status lights.",
+            "Ask about steps listed in your support file.",
+        ],
+    },
+}
+
+TOPIC_PAGE = """<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }} | Helpdesk AI</title>
+    <style>""" + STYLE + """<style>
+  </head>
+  <body>
+  <nav class="nav">
+    <a href="/">Home</a>
+    <a href="/about">About</a>
+    <a href="/start">Ask a question</a>
+  </nav>
+  <header class="header">
+  <h1>{{ title }}</h1>
+  <p> {{ description }}</p>
+  </header>
+  <div class="card">
+  <h2> Getting started</h2>
+  <ul>
+    {% for example in examples %}
+      <li>{{ example }}</li>
+    {% endfor %}
+  </ul>
+  </div>
+  </body>
+</html>
+
+"""
 
 if __name__ == "__main__":
     app.run(debug=True, port=5001)   # 5001, not 5000: on a Mac, AirPlay already uses 5000
