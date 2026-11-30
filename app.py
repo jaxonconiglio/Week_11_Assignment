@@ -82,7 +82,7 @@ def about():
 
 @app.route("/topics/<slug>")
 def support_topic(slug):
-    topic =SUPORT_TOPICS.get(slug)
+    topic =SUPPORT_TOPICS.get(slug)
     if topic is None:
         return "Topic not found", 404
     return render_template_string(TOPIC_PAGE, **topic)
