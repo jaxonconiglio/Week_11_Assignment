@@ -16,7 +16,8 @@ key = os.environ.get("BEARCAT_KEY", "")                    # new: the key lives 
 url = "https://apim-azr-ue2-bgpt-prd-ucin.azure-api.net/openai/deployments/gpt-5.4-ptu/chat/completions?api-version=2024-10-21"
 NO_ANSWER = "The file does not answer this question."
 instructions = (
-    "Answer the question in plain sentences, using the files below. You may summarize, explain, and combine parts of them.\n"
+    "Use only the uploaded file to answer. "
+    "Answer in plain language. When the question asks how to do something, give a short numbered list of steps, and include only steps supported by the files. \n"
     "Only if nothing in the files is related to the question, reply with exactly this sentence: " + NO_ANSWER
 )
 
@@ -106,8 +107,8 @@ def ask():
 STYLE = """
 /* Make it yours: change these values first. */
 :root {
---brand: #2563eb;      /* your project's color: header, button, score labels */
-  --brand-dark: 1d4ed8;  /* a darker version of the brand color */
+  --brand: #2563eb;      /* your project's color: header, button, score labels */
+  --brand-dark: #1d4ed8;  /* a darker version of the brand color */
   --page: #f4f7fc;       /* the page background */
   --text: #1f2937;       /* normal text */
   --muted: #64748b;      /* small, less important text */
@@ -155,7 +156,7 @@ border-radius: 8px;
 }
 
 .hero-button:hover {
-  background #eff6ff;
+  background: #eff6ff;
 }
 
 .hero {
@@ -226,7 +227,7 @@ button, .button {
   }
 
   .support-card h3 {
-    margin-bottom:12px 0 8px;
+    margin-bottom: 12px 0 8px;
   }
 
   .support-card p {
@@ -245,6 +246,7 @@ padding: 32px 24px;
 
 .landing-header h1 {
 font-size: 28px;
+}
 }
 """
 
@@ -270,7 +272,7 @@ LANDING_PAGE = """<!doctype html>
       <h1>Technical Support made easy.</h1>
       <p>Welcome to Helpdesk AI! Please upload your support documentation, ask a question, and receive an AI-generated answer based on the information provided in your files.</p>
       
-    <a class="button hero-button" href="/start"/a>
+    <a class="button hero-button" href="/start">
       Get Started
     </a>
     </div>
@@ -303,7 +305,7 @@ LANDING_PAGE = """<!doctype html>
       <a class="support-card" href="/start">
       <span class="support-icon">🖨️</span>
       <h3>Printer Support</h3>
-      <p>SPrinter connections, errors, and printing problems.</p>
+      <p>Printer connections, errors, and printing problems.</p>
       </a>
 
       </div>
